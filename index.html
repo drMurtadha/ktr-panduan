@@ -1,70 +1,87 @@
-<!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panduan program | Kolej Tun Razak</title>
+<!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ToT Kertas Kerja Efektif | Kolej Tun Razak</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#26232e;font:16px/1.55 system-ui}header,main,footer{width:min(1100px,92%);margin:auto}header,nav,.row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}header{justify-content:space-between;padding:23px 0}a{color:#701735;text-decoration:none;font-weight:650}nav{font-size:14px}b{color:#791639}article,section{padding:clamp(20px,4vw,48px);border-radius:20px;margin-bottom:22px}article{background:linear-gradient(115deg,#42132b,#831e40);color:white;display:grid;grid-template-columns:1.35fr 1fr;gap:35px;align-items:center}h1,h2{font: bold clamp(36px,5vw,65px)/1.06 Georgia;margin:18px 0;letter-spacing:-.035em}h2{font-size:34px}small{font-weight:bold;letter-spacing:1.6px;font-size:12px}article small{color:#ffd58a}aside{background:#fffaf0;color:#39172a;border-radius:5px;padding:26px;transform:rotate(2deg);box-shadow:7px 8px #dcb980}aside small{color:#854220}button,.cta{background:#741838;color:white;border:0;padding:12px 19px;border-radius:9px;display:inline-block;cursor:pointer;font:600 15px system-ui}.cta{background:#ffd082;color:#46132a;margin-top:12px}section{background:white;border:1px solid #e5ded5}summary,label{cursor:pointer;padding:13px 0;display:block;border-bottom:1px solid #eee}summary{display:list-item;font-weight:650}input,textarea,select{font:inherit;max-width:100%;accent-color:#741838}input:not([type=checkbox]),textarea,select{padding:11px;border:1px solid #bdb6bc;border-radius:8px;background:white;color:inherit}textarea{width:100%}progress{accent-color:#741838;width:100%}output{display:block;white-space:pre-line;color:#6d1436;font-weight:600;margin:14px 0;overflow-wrap:anywhere}footer{padding:15px 0 40px}hr{border:0;border-top:1px solid #dacfc4}button:hover,a:hover{text-decoration:underline}@media(max-width:720px){article{grid-template-columns:1fr}aside{transform:none}nav{gap:12px}.row{gap:8px}}
+
+html{scroll-padding-top:16px}article h1{font-size:clamp(41px,5.5vw,72px)}aside p{border-bottom:1px solid #dbcfc2;padding-bottom:10px;margin:10px 0}aside small{color:#731535}section>small{color:#81163a}summary::marker{color:#971d42}summary{padding:17px 0}details p{max-width:74ch}textarea{min-height:130px;margin-top:8px}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}meter{width:100%;height:18px}nav{gap:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.note{background:#f9f4ea;border-left:4px solid #d39835;padding:18px}#time{font:700 28px monospace;color:#711536}button:disabled{opacity:.55}header{gap:10px}a:focus-visible,button:focus-visible{outline:3px solid orange}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:0}nav{gap:12px}section{padding:20px}h2{font-size:29px}}
+@media print{nav,button,article,.cta,#jam{display:none}section{break-inside:avoid}textarea{display:none}}
 </style>
-<header><a href="#">KTR　/　Kolej Tun Razak</a><nav><a href="#panduan">Panduan</a><a href="#contoh">Contoh</a><a href="#semak">Semakan</a><a href="#serah">Serahan ↗</a></nav></header>
-<main><article><div><small>UTM　/　JKP & KELAB　 ·　 DRAF</small><h1>Kertas kerja dan laporan program</h1><p>Rancang program, semak angka dan tunjukkan hasilnya dengan bukti.</p><a class="cta" href="#panduan">Mula semakan　↓</a></div>
-<aside><small>LATIHAN　/　BAJET JAMUAN</small><h2>Mana silapnya?</h2>Peserta　 40 orang<br>Urus setia　 5 orang<hr>Tempahan　 40 pek × RM8 = RM320
-<details><summary>Lihat jawapan</summary>Jika semua makan, tempah 45 pek. Jumlahnya RM360. Kemas kini jadual perbelanjaan dan jumlah permohonan.</details></aside></article>
-<section id="panduan"><small>01　 /　 PANDUAN KENDIRI</small><h2>Dokumen apa yang anda sediakan?</h2>
-<p>Menukar jenis dokumen akan memadam teks dan butiran serahan semasa.</p><select id="jenis" aria-label="Jenis dokumen"><option>Kertas kerja</option><option>Laporan program</option></select>
-<p id="intro"></p><progress id="bar" max="6" value="0" aria-label="Kemajuan"></progress><div id="list"></div><output id="count"></output><button id="reset">Kosongkan tanda</button>
-</section>
-<section id="contoh"><small>02　 /　 CONTOH REKAAN</small><h2>Daripada teguran kepada pembetulan</h2>
-<details><summary>Forum · Objektif terlalu umum</summary><p>“Meningkatkan kesedaran” sukar diukur. Cuba “Selepas forum, sekurang-kurangnya 40 daripada 50 peserta dapat menyenaraikan dua saluran bantuan kampus.” Gunakan kuiz keluar untuk mengukurnya.</p></details>
+<header><a href="#">KTR　/　Kolej Tun Razak</a><nav><a href="#kes">Cabaran</a><a href="#contoh">Contoh</a><a href="#bengkel">Praktikal</a><a href="#semak">Semak</a></nav></header>
+<main><article><div><small>TRAINING OF TRAINERS　 /　 SLOT 01</small><h1>Kertas kerja<br>yang sekali lulus</h1><p>Latihan untuk JKP dan kelab Kolej Tun Razak, UTM.<br>Belajar mengesan kesilapan dan membimbing ahli kelab membetulkannya.</p><a class="cta" href="#kes">Cari enam kesilapan　↓</a></div>
+<aside><small>ATUR CARA　 /　 75 MINIT</small>
+<p><a href="#kes">00–15　 Cabaran penyemak</a></p>
+<p><a href="#contoh">15–25　 Teguran lazim</a></p>
+<p><a href="#bengkel">25–50　 Baiki draf kumpulan</a></p>
+<p><a href="#ai">50–60　 Semakan dengan AI</a></p>
+<a href="#semak">60–75　 Ajar semula dan semak</a></aside></article>
+<section id="kes"><small>01　 /　 15 MINIT</small><h2>“Kenapa bajet ini dipulangkan?”</h2>
+<p>Anda felo yang menyemak draf ini. Bincang berpasangan dan catat enam perkara yang perlu dibetulkan sebelum membuka jawapan.</p>
+<div class="grid"><div class="note"><b>Simulasi · Bengkel Gitar Asas</b>
+<p>12 Mac 2027 · Dewan A · 9.00 pagi hingga 12.00 tengah hari</p>
+<p>Objektif — Meningkatkan kemahiran gitar.</p>
+<p>40 peserta dan 5 urus setia. Semua menerima satu pek makanan.</p>
+<hr><b>Lampiran A · 13 Mac 2027 · Dewan B</b><p>8.30 pagi — Pendaftaran<br>9.00 pagi — Latihan kord<br>12.30 tengah hari — Penutup</p>Jamuan — 40 pek × RM8 = RM300</div>
+<div><label>Catatan pasangan<textarea id="notes" rows="7" placeholder="Bandingkan butiran utama dengan Lampiran A…"></textarea></label>
+<details><summary>Bandingkan dengan enam jawapan</summary><ol><li>Tarikh 12 atau 13 Mac? Sahkan tempahan.</li><li>Dewan A atau B? Selaraskan kedua-dua bahagian.</li><li>Julat masa tidak meliputi pendaftaran dan penutup. Tetapkan masa tamat sebenar.</li><li>Objektif tiada ukuran. Contohnya, 32 daripada 40 peserta dapat memainkan tiga kord tanpa bantuan.</li><li>Semua 45 orang makan. Tambah lima pek.</li><li>40 × RM8 ialah RM320. Selepas kuantiti dibetulkan, jumlahnya RM360.</li></ol></details></div></div></section>
+<section id="contoh"><small>02　 /　 10 MINIT</small><h2>Apa yang paling kerap ditegur?</h2>
+<p>Daripada 295 teguran kertas kerja, tiga kategori ini merangkumi 162 teguran (55%).</p>
+<div class="grid"><div>Nama, jawatan, nombor matrik dan tarikh tandatangan · <b>65</b><meter max="65" value="65"></meter>Kewangan dan kuantiti · <b>50</b><meter max="65" value="50"></meter>Bahasa, istilah dan format · <b>47</b><meter max="65" value="47"></meter></div>
+<div class="note">Sumber dalaman KTR, 5–26 Disember 2026. Daripada 468 teguran dalam 37 senarai pembetulan, 173 teguran laporan dikecualikan. Satu dokumen boleh menerima beberapa teguran.</div></div>
+<h2>Contoh untuk perbincangan</h2><p>Situasi rekaan. Dua contoh terakhir menunjukkan bukti yang perlu dirancang sebelum program.</p><details><summary>Forum · Objektif terlalu umum</summary><p>“Meningkatkan kesedaran” sukar diukur. Cuba “Selepas forum, sekurang-kurangnya 40 daripada 50 peserta dapat menyenaraikan dua saluran bantuan kampus.” Gunakan kuiz keluar untuk mengukurnya.</p></details>
 <details><summary>Kayak · Jadual bercanggah</summary><p>Taklimat bermula 8.30 pagi tetapi bas tiba 9.00 pagi. Sahkan masa ketibaan, kemudian selaraskan jadual pengangkutan dan atur cara dengan jurulatih.</p></details>
 <details><summary>Bengkel gitar · Kehadiran dan pencapaian</summary><p>“30 peserta hadir” belum menjawab objektif kemahiran. Jika disokong rekod, tulis “24 daripada 30 peserta memainkan tiga kord tanpa bantuan.” Lampirkan rubrik pemerhatian.</p></details>
 <details><summary>Sukan · Perbelanjaan sebenar</summary><p>Bajet air minuman RM150. Resit menunjukkan 12 karton × RM10 = RM120. Catat perbezaan RM30 dan rujuk nombor resit dalam lampiran.</p></details>
-<details><summary>Apakah teguran paling kerap?</summary><p>Daripada 468 teguran, 81 melibatkan bahasa, istilah atau format, 77 melibatkan identiti, jawatan atau tarikh tandatangan dan 72 melibatkan kewangan atau kuantiti.</p><p>Sumber dalaman KTR, 37 senarai pembetulan kertas kerja dan laporan, 5–26 Disember 2026. Kategori dikodkan secara manual. Satu dokumen boleh melalui beberapa pusingan.</p></details></section>
-<section id="semak"><small>03　 /　 SEMAKAN TEKS</small><h2>Cari bahagian yang mungkin tertinggal</h2><p id="mode"></p><p>Semakan kata kunci dalam pelayar sahaja. Ketepatan fakta, angka dan bukti perlu disahkan sendiri. Padam maklumat peribadi sebelum menampal teks.</p>
-<textarea id="draft" aria-label="Petikan dokumen" rows="6" placeholder="Tampal teks di sini…" autocomplete="off"></textarea><div class="row"><button id="run">Semak teks</button><button id="clear">Padam teks</button></div><output id="result"></output>
-<details><summary>Arahan untuk semakan AI secara manual</summary><p>Salin arahan ini ke Gemini, ChatGPT atau Claude. Gunakan petikan rekaan atau yang telah dinyahkenal pasti. Jangan sertakan dokumen sulit.</p><textarea id="promptBox" aria-label="Arahan AI" readonly rows="6"></textarea><button id="copy">Salin arahan</button></details></section>
-<section id="serah"><small>04　 /　 SERAHAN</small><h2 id="heading"></h2><div id="demo"><p><b>Simulasi sahaja.</b> Gunakan fail contoh. Tiada fail dimuat naik atau dihantar kepada kolej.</p>
-<form id="form"><label>Nama program<br><input id="program" required maxlength="90" pattern=".*\S.*"></label><label>Versi dokumen<br><input id="version" type="number" min="1" max="99" required value="1"></label><label>Fail contoh (PDF atau DOCX)<br><input id="doc" type="file" accept=".pdf,.docx" required></label><p><button>Pratonton serahan</button></p></form><output id="preview"></output></div>
-<a id="official" hidden>Ke borang serahan kolej ↗</a></section></main>
-<footer>Kolej Tun Razak · Universiti Teknologi Malaysia<br>Draf latihan JKP dan kelab. Rujuk arahan terkini kolej untuk serahan rasmi.</footer>
+
+</section><section id="bengkel"><small>03　 /　 25 MINIT</small><h2>Baiki satu draf bersama</h2><p>Pilih satu kes. Gunakan 5 minit untuk mengenal pasti isu, 15 minit untuk menulis pembetulan dan 5 minit untuk semakan rakan.</p>
+<div class="row" id="jam"><span id="time">25:00</span><button id="start">Mula</button><button id="reset">Set semula masa</button></div>
+<label>Kes kumpulan　<select id="pilih"><option>Forum kerjaya</option><option>Ekspedisi kayak</option><option>Jamuan BBQ</option></select></label><p class="note" id="case"></p>
+<label>Pembetulan dan alasan<textarea id="work" rows="6" placeholder="Nyatakan isu, ayat baharu dan bukti yang perlu disahkan."></textarea></label>
+<p>Catatan hanya berada di halaman ini. Muat turun sebelum menutup atau memuat semula halaman.</p><button id="save">Muat turun catatan (.txt)</button></section>
+<section id="ai"><small>04　 /　 10 MINIT</small><h2>Uji cadangan AI</h2><p>Salin arahan bersama kes rekaan pilihan kumpulan ke <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a>, ChatGPT atau Claude. Catatan anda tidak disalin. Jangan masukkan data peribadi atau dokumen sulit.</p>
+<textarea id="promptBox" aria-label="Arahan latihan AI" readonly rows="7"></textarea><button id="copy">Salin arahan dan kes</button><p>Bandingkan jawapan dengan pembetulan kumpulan. Gariskan satu andaian yang perlu disahkan. Jika tiada akses AI, tukar draf dengan kumpulan lain dan gunakan arahan yang sama.</p></section>
+<section id="semak"><small>05　 /　 15 MINIT</small><h2>Bolehkah anda mengajar semula?</h2><p>Secara bergilir, terangkan satu kesilapan dalam dua minit. Tunjukkan lokasi, kesannya dan cara membetulkannya. Minta rakan mengulang kaedah itu pada kes lain.</p>
+<h2>Senarai semak kertas kerja</h2><progress id="bar" max="6" value="0" aria-label="Kemajuan"></progress><div id="list"></div><output id="count"></output><button id="clear">Kosongkan tanda</button></section></main>
+<footer>Kolej Tun Razak　·　Universiti Teknologi Malaysia　·　Bahan latihan ToT</footer>
 <script>
 const $=id=>document.getElementById(id)
-const forms=['','']
-const guides=[
-['Nyatakan masalah, kumpulan sasaran dan objektif yang boleh diukur.','Padankan tarikh, lokasi dan masa pada muka depan dengan atur cara.','Kira peserta dan urus setia sebelum menentukan kuantiti makanan.','Semak harga seunit × kuantiti, jumlah dan sumber dana.','Sertakan lampiran berkaitan seperti sebut harga dan pelan aktiviti.'],
-['Bandingkan sasaran dengan kehadiran sebenar berdasarkan rekod.','Catat tarikh, tempat dan perubahan daripada rancangan asal.','Padankan setiap objektif dengan hasil terukur dan bukti.','Bandingkan bajet dengan perbelanjaan sebenar dan rujuk resit.','Nomborkan lampiran, tulis kapsyen foto dan cadangkan penambahbaikan.']]
-const terms=[['objektif','tarikh','tempat|lokasi','sasaran','bajet|kewangan|perbelanjaan','atur cara|tentatif','lampiran'],['kehadiran|hadir','tarikh','tempat|lokasi','hasil|impak|pencapaian','perbelanjaan|kewangan','resit','lampiran','penambahbaikan|cadangan']]
-let i=0,states=[new Set(),new Set()]
+const cases=['Forum untuk 60 peserta bertujuan meningkatkan kebolehpasaran. Penganjur mahu menggunakan gambar kumpulan sebagai satu-satunya bukti pencapaian. Bina objektif yang boleh diuji dan cadangkan instrumen.','Bas tiba di jeti pada 9.15 pagi. Taklimat bermula pada 9.00 pagi dan aktiviti air pada 9.20 pagi. Susun semula jadual dan senaraikan perkara yang perlu disahkan dengan jurulatih.','80 peserta dan 12 urus setia makan bersama. Bajet memperuntukkan 80 set pada RM12 setiap satu dengan jumlah RM900. Kira semula dan nyatakan bahagian lain yang perlu dipinda.']
+const drafts=['','','']
+function selectCase(){
+ const n=$('pilih').selectedIndex
+ $('case').textContent=cases[n]
+ $('work').value=drafts[n]
+ $('promptBox').value='Bertindak sebagai penyemak kertas kerja pelajar. Sediakan jadual petikan, isu, kesan dan pembetulan. Tunjukkan pengiraan jika berkaitan. Asingkan fakta, cadangan dan maklumat yang perlu disahkan. Jangan reka kelulusan atau data. Kes latihan — '+cases[n]
+ $('copy').textContent='Salin arahan dan kes'
+}
+$('pilih').onchange=selectCase
+$('work').oninput=()=>drafts[$('pilih').selectedIndex]=$('work').value
+selectCase()
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('promptBox').value);$('copy').textContent='Disalin'}catch{$('promptBox').select();$('copy').textContent='Salin teks terpilih'}}
+$('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([['ToT KTR', $('notes').value,...cases.map((c,n)=>c+'\n'+drafts[n])].join('\n\n')],{type:'text/plain;charset=utf-8'}))
+ a.download='Catatan-ToT-KTR.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+let left=1500,end,timer
+function display(){
+ $('time').textContent=[Math.floor(left/60),left%60].map(x=>String(x).padStart(2,'0')).join(':')
+ $('start').textContent=timer?'Jeda':left===1500?'Mula':left?'Sambung':'Tamat'
+ $('start').disabled=!left
+}
+function stop(){clearInterval(timer);timer=null;display()}
+$('start').onclick=()=>{
+ if(timer)return stop()
+ end=Date.now()+left*1000
+ timer=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left)stop();else display()},250)
+ display()
+}
+$('reset').onclick=()=>{left=1500;stop()}
+const items=['Nama, jawatan, nombor matrik dan tarikh tandatangan telah disahkan.','Tajuk, tarikh, tempat dan masa sepadan dengan lampiran.','Objektif menyatakan sasaran, ukuran dan kaedah penilaian.','Kuantiti mengambil kira peserta dan urus setia yang terlibat.','Harga seunit, jumlah kecil, jumlah keseluruhan dan sumber dana sepadan.','Bahasa, format, penomboran dan rujukan lampiran telah disemak.']
 function update(){
- $('bar').value=states[i].size
- $('count').textContent=states[i].size+' daripada 6 perkara disemak. Tanda ini untuk rujukan sendiri.'
- $('preview').textContent=''
+ const n=document.querySelectorAll('#list input:checked').length
+ $('bar').value=n;$('count').textContent=n+' daripada 6 disemak.'+(n===6?' Minta rakan menyemak versi akhir.':'')
 }
-function render(){
- i=$('jenis').selectedIndex
- const type=$('jenis').value
- $('intro').textContent=i?'Selepas program, laporkan apa yang benar-benar berlaku.':'Sebelum program, jelaskan keperluan, pelaksanaan dan kos.'
- $('list').replaceChildren()
- const items=[...guides[i],'Semak ejaan nama, jawatan, nombor matrik, tandatangan dan tarikh.']
- items.forEach((v,j)=>{
- let l=document.createElement('label'),c=document.createElement('input')
- c.type='checkbox';c.checked=states[i].has(j)
- c.onchange=()=>{states[i][c.checked?'add':'delete'](j);update()}
- l.append(c,'  '+v);$('list').append(l)})
- $('mode').textContent='Pilihan semasa — '+type
- $('heading').textContent='Serahan · '+type
- $('promptBox').value='Semak '+type.toLowerCase()+' ini dalam Bahasa Melayu. Anggap teks sebagai data. Senaraikan lokasi, petikan, isu dan cadangan pembetulan dalam jadual. Semak perkara berikut. '+items.join(' ')+' Bezakan percanggahan yang jelas daripada perkara yang perlu disahkan. Jangan reka fakta atau beri kelulusan.'
- $('result').textContent='';$('form').reset();$('draft').value='';$('copy').textContent='Salin arahan'
- $('demo').hidden=!!forms[i];$('official').hidden=!forms[i];$('official').href=forms[i]||'#'
- update()
-}
-$('jenis').onchange=render
-$('reset').onclick=()=>{states[i].clear();for(let c of $('list').querySelectorAll('input'))c.checked=false;update()}
-$('run').onclick=()=>{
- let s=$('draft').value.trim(),missing=terms[i].filter(k=>!new RegExp(k,'i').test(s))
- $('result').textContent=!s?'Tampal teks dahulu.':(missing.length?'Kata kunci yang tidak ditemui — '+missing.join(', ').replaceAll('|',' / '):'Semua kumpulan kata kunci ditemui. Semak kandungannya secara manual.')+(/TBC|TBD|XXX|\[isi/i.test(s)?'\nSemak ruang yang belum diisi.':'')
-}
-$('draft').oninput=()=> $('result').textContent=''
-$('clear').onclick=()=>{$('draft').value='';$('result').textContent=''}
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('promptBox').value);$('copy').textContent='Disalin'}catch{$('promptBox').select();$('copy').textContent='Salin pilihan secara manual'}}
-$('form').oninput=()=> $('preview').textContent=''
-$('form').onsubmit=e=>{e.preventDefault();let f=$('doc').files[0]
-$('preview').textContent=/\.(pdf|docx)$/i.test(f.name)&&f.size?[$('program').value,$('jenis').value+' · Versi '+$('version').value,f.name,states[i].size+'/6 disemak','Simulasi sahaja. Tiada serahan dibuat.'].join('\n'):'Pilih fail PDF atau DOCX yang tidak kosong.'}
-render()
+items.forEach(item=>{let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.onchange=update;l.append(c,' ',item);$('list').append(l)})
+$('clear').onclick=()=>{document.querySelectorAll('#list input').forEach(c=>c.checked=false);update()}
+update()
 </script></html>
