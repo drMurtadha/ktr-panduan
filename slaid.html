@@ -25,7 +25,7 @@ summary{padding:.48em}
 .split>div{min-width:0}.split>div+div{padding-left:1em;border-left:2px solid #ead9c1}
 article:first-child{text-align:center}article:first-child h1{font-size:2.2em}
 nav span{white-space:nowrap;font-variant-numeric:tabular-nums}
-body.read main{height:auto;display:block;max-width:1050px}
+body.focus header{display:none}body.focus main{grid-template-rows:minmax(0,1fr) auto;padding:0;width:100%;gap:0}body.focus nav{padding:4px 12px}body.focus #stage{border-radius:0;border:0}body.read main{height:auto;display:block;max-width:1050px}
 body.read #stage{display:block}body.read article{font-size:19px!important;line-height:1.55}
 body.read .split{display:block}body.read .split>div+div{border:0;padding:0}
 body.read nav{position:sticky;bottom:0;background:#21151e}
@@ -104,9 +104,21 @@ sel.onchange=()=>{location.hash=sel.value;sel.blur()}
 prev.onclick=()=>location.hash=n-1
 next.onclick=()=>location.hash=n+1
 read.onclick=()=>{read.textContent=document.body.classList.toggle('read')?'Muat skrin':'Mod bacaan';show()}
-if(!document.fullscreenEnabled)full.hidden=true
-full.onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
-document.onfullscreenchange=()=>{full.textContent=document.fullscreenElement?'Keluar':'Skrin penuh';requestAnimationFrame(fit)}
+function focusMode(on){
+ document.body.classList.toggle('focus',on)
+ full.textContent=on?'Keluar':'Skrin penuh'
+ requestAnimationFrame(fit)
+}
+full.onclick=async()=>{
+ if(document.fullscreenElement){await document.exitFullscreen();return}
+ if(document.body.classList.contains('focus')){focusMode(false);return}
+ document.body.classList.remove('read');read.textContent='Mod bacaan'
+ focusMode(true)
+ if(document.fullscreenEnabled)try{await document.documentElement.requestFullscreen()}catch{focusMode(true)}
+}
+document.onfullscreenchange=()=>focusMode(!!document.fullscreenElement)
+read.addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();focusMode(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement)focusMode(false)})
 document.querySelectorAll('details').forEach(d=>d.ontoggle=fit)
 onhashchange=show
 onkeydown=e=>{if(e.target===sel||e.altKey||e.ctrlKey||e.metaKey)return
