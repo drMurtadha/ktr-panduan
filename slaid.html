@@ -33,10 +33,161 @@ body.read .scroll{overflow:auto}body.read td,body.read th{min-width:90px}
 :focus-visible{outline:3px solid #1699b0;outline-offset:2px}
 @media(max-width:720px){
 header,nav{font-size:13px;gap:6px}header{flex-wrap:wrap;font-size:12px}select{flex-basis:100%;order:3}
-button{padding:10px 8px}nav{flex-wrap:wrap}.split{display:block}.split>div+div{padding:0;border:none}
+button{padding:10px 8px}nav{flex-wrap:nowrap;white-space:nowrap;gap:3px;font-size:clamp(10px,3vw,13px)}nav button{padding:10px 1vw;min-height:44px}body.focus nav{padding-inline:4px}.split{display:block}.split>div+div{padding:0;border:none}
 }
+@media(max-width:480px){#prev span,#next span{display:none}nav button{min-width:44px}}
 @media(max-height:500px){header,nav{font-size:12px;padding:2px 0}main{gap:3px}button,select{padding:6px}header{flex-wrap:nowrap}select{flex:1;order:0}#stage{padding:5px 14px}header a[download]{display:none}}
 }
+
+table,th,td{overflow-wrap:break-word}
+.nowrap-col{white-space:nowrap}
+/* KTR ToT — local visual edition. No external fonts, scripts or images. */
+@media print{.poster{display:none}}
+@media screen{
+body{background:#13141b}select{background:#272833}header a{color:#ffe19d}
+body:not(.read) #stage{position:relative;isolation:isolate;overflow:hidden;border:0;padding:clamp(10px,3vh,46px) clamp(15px,4vw,82px)}
+body:not(.read) .original,.read .poster{display:none}
+body:not(.read) article.designed.cover{text-align:left}
+body:not(.read) :where(article.designed){--bg:#f9f6ed;--ink:#161725;--accent:#b42648;--tone:#ffcb52;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-weight:500;text-align:left;letter-spacing:-.018em;line-height:1.24}
+body:not(.read) .designed:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg)}
+.poster{display:grid;gap:.91em;grid-template-columns:minmax(0,1fr)}
+.poster h1,.poster h2,.poster b{color:inherit}
+body:not(.read) .poster h1{font:900 1.91em/.99 Arial,sans-serif;letter-spacing:-.057em;margin:0;text-wrap:balance}
+.poster p{margin:.25em 0 0;line-height:1.29;font-size:.86em}
+.folio,.tag{font:700 .62em/1.35 'Courier New',monospace;letter-spacing:.085em;text-transform:uppercase}
+.folio{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.folio:before{content:'';height:.9em;width:.9em;background:var(--accent);border-radius:50%}
+.folio:after{content:'';flex:auto;height:1px;background:currentColor;opacity:.33}
+.folio span:last-child{order:1;white-space:nowrap}
+.source{font-size:.67em;line-height:1.35;border-top:1px solid currentColor;padding-top:.66em;letter-spacing:0}
+.pair,.covergrid{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:1.7em}
+.poster *{min-width:0}
+.num{font:900 4.6em/.97 Arial,sans-serif;letter-spacing:-.085em;display:block;color:var(--accent);font-variant-numeric:tabular-nums}
+.num sub{font-size:.37em;vertical-align:baseline;letter-spacing:-.045em}
+body:not(.read) .cover{--bg:radial-gradient(ellipse at 90% 125%,#ff573a,transparent 51%),#511348;--ink:#fff9dc;--accent:#dcff55}
+.cover .poster{gap:1.15em}
+body:not(.read) .cover .poster h1{font-size:3.55em;letter-spacing:-.075em;line-height:.94}
+.cover h1 em{font-family:Georgia,serif;letter-spacing:-.065em;color:var(--accent)}
+.covergrid{grid-template-columns:1.7fr 1fr}
+.covergrid p{font-size:1em;max-width:29em}.byline{margin-top:1.4em;font-size:.73em}
+.stamp{justify-self:center;transform:rotate(12deg);background:var(--accent);width:8.1em;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:#34102f;border:.13em solid;outline:.18em solid var(--accent);box-shadow:.35em .35em 0 #2d0835;margin:-3.8em 0 0}
+.stamp div{font:1000 1.62em/.88 Arial;text-align:center;letter-spacing:-.08em;transform:scaleX(.92)}
+body:not(.read) .chat{--bg:radial-gradient(#4b405f 1px,transparent 1.5px) 0 0/18px 18px,#211939;--ink:white;--accent:#cec0ff}
+.messages{display:grid;gap:.58em}.messages>div{max-width:82%;padding:.65em 1em;border-radius:1em 1em 1em .12em;background:#ede9ff;color:#282044;justify-self:start;display:flex;align-items:center;gap:.75em;font-size:.94em}
+.messages>div:nth-child(even){justify-self:end;border-radius:1em 1em .12em 1em;background:#bcf8db}.messages>div>span:first-child{opacity:.7;font:.76em monospace;flex:none}
+body:not(.read) .archive{--bg:#ffedc6;--accent:#b73818;--ink:#261934}
+.archive .pair{grid-template-columns:1fr 1.25fr}
+.files{display:grid;grid-template-columns:repeat(10,1fr);gap:.2em;max-width:14.7em;margin:.63em 0}
+.file{aspect-ratio:.83;position:relative;clip-path:polygon(0 0,68% 0,100% 28%,100% 100%,0 100%);border-radius:.1em}
+.file:after{content:'';position:absolute;left:18%;width:60%;top:45%;height:7%;background:#ffedc6;box-shadow:0 .19em #ffedc6}
+.f0{background:#bb3b1d}.f1{background:#4135a0}.f2{background:#086756}
+.key{display:flex;flex-wrap:wrap;gap:.4em .96em;font-size:.68em;font-weight:bold}.key i{display:inline-block;width:.8em;height:.8em;margin-right:.32em}
+.stat{border-top:.08em solid;padding:.72em 0;display:grid;grid-template-columns:36% 1fr;align-items:center;gap:.6em}
+.stat .num{font-size:2.9em}.stat:last-child .num{color:#4135a0}
+body:not(.read) .arcade{--bg:linear-gradient(135deg,#121036,#28205c);--ink:#f8f9fc;--accent:#c1fd4e}
+.arcade .pair{grid-template-columns:1.4fr 1fr}.lanes>div,.criteria>div{display:grid;grid-template-columns:6.5em 1fr 1.4em;gap:.6em;align-items:center;margin:.6em 0;font:700 .95em/1.2 'Courier New',monospace}
+.dots{display:grid;grid-template-columns:repeat(8,1fr);gap:.16em}
+.dots i{aspect-ratio:1;background:#ffffff20;border-radius:12%}
+.lanes .on{background:#7e72ff;box-shadow:inset 0 -.14em #5c4fc8}
+.lanes>div:first-child .on{background:var(--accent);box-shadow:inset 0 -.14em #88b62a}
+.score{border:2px solid var(--accent);padding:1em;box-shadow:.27em .27em var(--accent)}
+.score p{margin-top:1em}.score .num{margin-bottom:.1em}
+body:not(.read) .press{--bg:#fffcf2;--accent:#bb1829;--ink:#1b212d}
+body:not(.read) .press h1,body:not(.read) .honours h1{font-family:Georgia,serif;font-weight:700}
+.press .pair{grid-template-columns:1fr 1.96fr}.lead .num{font:700 4.2em/.99 Georgia;letter-spacing:-.1em;margin-bottom:.14em}
+.ranking>div{display:grid;grid-template-columns:48% 1fr 1.6em;align-items:center;gap:.52em;padding:.32em 0;border-bottom:1px solid #dcd8cf;font-size:.79em}
+.ranking .hot{color:var(--accent);font-weight:700}
+.ranking i{display:block;background:currentColor;height:.74em}.ranking b{text-align:right}
+body:not(.read) .record{--bg:#d7c4ff;--ink:#231933;--accent:#5f249f}
+.record .pair{grid-template-columns:.85fr 1.3fr}
+.disc{margin:auto;width:10.8em;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#f84233 0 40.25157%,#392362 40.25157%);box-shadow:.24em .32em 0 #241533}
+.groove{width:87%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ffffff05,#ffffff45 14%,transparent 26%,transparent 50%,#ffffff3d 65%,transparent 78%),repeating-radial-gradient(#11111b 0 3px,#32303d 4px 5px)}
+.discLabel{border-radius:50%;width:62%;aspect-ratio:1;background:#ffeb77;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(-8deg)}
+.discLabel .num{font-size:2em;color:#211334}.discLabel b{font:700 .68em monospace}
+.caption{max-width:22em;margin:.9em auto 0;text-align:center;font-size:.77em;font-weight:700}
+.tracks>div,.ledger>div{display:flex;gap:.75em;align-items:baseline;padding:.64em 0;border-top:1px solid}
+.tracks i{font:bold italic 1.3em Georgia;color:#5c23a0;flex:none}
+body:not(.read) .matrix{--bg:#e6f8ee;--ink:#073d38;--accent:#007354}
+.matrix .pair{grid-template-columns:1.62fr 1fr}
+.criteria>div{grid-template-columns:45% 1fr 1em;font:700 .79em/1.25 Arial;margin:1.05em 0}
+.criteria .dots{grid-template-columns:repeat(11,1fr)}.criteria i{border-radius:100%;border:1px solid #79aa9a}.criteria i.on{background:#007354;border-color:#007354}
+.criteria>div:last-child .on{background:#b44013;border-color:#b44013}
+.low{padding:1em;border-radius:1.1em;background:#073d38;color:#effff3}.low .num{font-size:3em;color:#baff7b;margin:.22em 0}.low p{font-size:.74em;margin-top:.6em}
+body:not(.read) .receipt{--bg:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 28px),#1d48b8;--ink:white;--accent:#ffffa3}
+.receipt .pair{grid-template-columns:.93fr 1.28fr}
+.slip{padding:1.75em 1.15em;background:#fffcee;color:#172039;font:700 .87em/1.5 'Courier New',monospace;transform:rotate(-2deg);margin:.8em;box-shadow:.25em .3em #112978}
+.slip>div{display:flex;justify-content:space-between}.slip .tag{font-size:.88em;border-bottom:2px dashed;padding-bottom:.6em;margin-bottom:.9em}
+.slip .delta{border-top:2px dashed;margin-top:.5em;padding-top:.7em;align-items:center}
+.delta .num{font-size:2.6em;color:#c93021}
+.barcode{background:repeating-linear-gradient(90deg,#121832 0 3px,transparent 3px 7px,#121832 7px 9px,transparent 9px 10px,#121832 10px 14px,transparent 14px 16px);height:1.3em;margin-top:1em}
+.ledger>div{font-size:.85em}.ledger b{min-width:27%;color:#ffffa3}
+body:not(.read) .workshop{--bg:#fcdfdd;--accent:#aa124c}
+.workshop .pair>div{border-left:.22em solid;padding-left:.9em}.workshop blockquote{margin:.7em 0;font:bold italic 1.28em Georgia}
+.equation{display:flex;align-items:center;gap:.4em;margin:.5em 0}.equation .num{font-size:3.4em}
+body:not(.read) .tickets{--bg:#2c1649;--ink:white;--accent:#feba63}
+.ticketsGrid,.graphs,.checks,.finish,.lights,.medals,.pads,.phases,.route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.64em}
+.ticketsGrid>div{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:.65em;background:#ffe78f;color:#24142f;border-radius:.35em;padding:1em;font-size:.85em}
+.ticketsGrid>div:nth-child(2),.ticketsGrid>div:nth-child(3){background:#fdc5de}
+.ticketsGrid strong{font-size:1.17em;letter-spacing:-.05em}.ticketsGrid>div>div{border-left:2px dashed;padding-left:.72em}
+body:not(.read) .metro{--bg:#f1f4f7;--ink:#0e2243;--accent:#044fc2}
+.route{grid-template-columns:repeat(5,1fr);gap:0}.route>div{position:relative;padding-right:.54em}
+.route>div:not(:last-child):before{content:'';position:absolute;left:.84em;top:.85em;background:var(--accent);height:.3em;width:100%}
+.route i,.lights i{display:grid;place-items:center;margin-bottom:.8em;width:2em;height:2em;border-radius:50%;border:.21em solid var(--accent);background:white;position:relative;font-style:normal;font-weight:900}
+.route b{font-size:.84em}.route p{font-size:.73em}.route>div:last-child i{background:#ffbd39}
+.return,.due{display:flex;align-items:center;gap:1.25em;padding:.9em 1.1em;background:#ffda68;color:#1b1b2d;font-size:.8em}.return b,.due b{min-width:24%}
+body:not(.read) .signals{--bg:#222932;--ink:#fcfcf9;--accent:#ffde6a}
+.lights,.finish{grid-template-columns:repeat(3,1fr)}
+.lights>div{border-top:2px solid;padding-top:.75em}.lights i{background:#87f0cd;color:#1a2028;border:none}
+.lights>div:nth-child(2) i{background:#ffdc59}.lights>div:last-child i{background:#ff9788}.lights p{font-size:.78em}
+body:not(.read) .keys{--bg:#171624;--ink:#fafafa;--accent:#91f1e2}
+.pads,.phases{grid-template-columns:repeat(4,1fr)}
+.pads a{display:flex;flex-direction:column;justify-content:space-between;gap:1.55em;padding:.9em;min-height:6.6em;background:#9ee4fc;color:#201928;font-size:.94em;border-radius:.6em;box-shadow:inset 0 -.24em #12142739}
+.pads a:nth-child(3n){background:#cabaff}.pads a:nth-child(3n+2){background:#ffbf7a}.pads a:nth-child(7){background:#bbf48d}.pads a:hover{background:white;transform:translateY(-.13em)}
+.pads span{font:.8em monospace}
+body:not(.read) .sprint{--bg:#f0ffc1;--ink:#152b1c;--accent:#087056}
+.timeline{display:flex;gap:.14em;transform:skewX(-9deg);margin:0 .35em}.timeline>div{padding:1em 0;text-align:center;background:#104935;color:white}.timeline>div:nth-child(2){background:#087056}.timeline>div:nth-child(3){background:#b8d74b;color:#1a2814}.timeline>div:last-child{background:#ffc345;color:#302408}
+.timeline b{display:inline-block;transform:skewX(9deg);font-size:1.35em}.phases .tag{margin-bottom:.65em}.phases b{font-size:.92em}.phases p{font-size:.75em}
+body:not(.read) .memo{--bg:linear-gradient(90deg,#4279dc0f 1px,transparent 1px) 0 0/26px 26px,linear-gradient(#4279dc0f 1px,transparent 1px) 0 0/26px 26px,#fffdf3;--ink:#1d2c55;--accent:#cb3754}
+.checks{grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:.55em 1.5em}
+.checks label{display:flex;align-items:center;gap:.55em;cursor:pointer;font-size:.83em;padding-bottom:.42em;border-bottom:1px solid #87a3c8}
+.checks input{flex:none;width:1.15em;height:1.15em;accent-color:#035b46;font-size:inherit}.checks input:checked+span{color:#026648;text-decoration:line-through}
+body:not(.read) .badges{--bg:radial-gradient(ellipse at 50% 100%,#512395,#231645 75%);--ink:white;--accent:#ffca76}
+.medals{grid-template-columns:repeat(3,1fr)}
+.medals>div{--metal:#ffce56;display:grid;grid-template-columns:1fr auto;gap:.3em;align-items:center;background:#ffffff0c;border:1px solid #ffffff45;border-radius:.6em;padding:.78em}
+.medals svg{color:var(--metal);width:3.5em;grid-column:1/-1;margin:0 auto .22em;filter:drop-shadow(0 .13em .12em #111129)}
+.medals strong{background:var(--metal);color:#251147;border-radius:50%;width:1.8em;height:1.8em;display:grid;place-items:center;font-weight:900}
+.medals>div:nth-child(2){--metal:#7ce4ff}.medals>div:nth-child(3){--metal:#ff9caf}.medals>div:nth-child(4){--metal:#a7ee64}.medals>div:nth-child(5){--metal:#dbc3ff}.medals>div:nth-child(6){--metal:#ff9971}
+.medals b{font-size:.88em}.medals p{font-size:.68em}
+body:not(.read) .honours{--bg:#fff8e7;--ink:#382342;--accent:#95541b}
+.honours .poster{text-align:center}.certificate{border:.18em double #a57436;padding:1.35em;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.25em}
+.blank{width:60%;margin:1.8em auto .75em;border-bottom:1px solid}.certificate p{margin-bottom:1em}.certificate b{font-size:.81em}
+.seal{border-radius:50%;width:8em;height:8em;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#392044;color:#ffe297;outline:.12em solid #9b6935;outline-offset:.12em}.seal .num{color:inherit;font:700 3.1em/1 Georgia}.seal span{font-size:.6em;margin-bottom:.7em}
+body:not(.read) .progress{--bg:#111e2b;--ink:#fff;--accent:#5dedd4}
+.progress .pair{grid-template-columns:.77fr 1.6fr;gap:1.35em}.transcript .num{font-size:3.4em}.transcript>div:not(.tag){display:flex;justify-content:space-between;gap:.4em;font-size:.72em;margin-top:.55em;border-top:1px solid #ffffff44;padding-top:.37em}
+.graphs>div{padding:.67em;border-radius:.38em;background:#ffffff0c;color:#60edd3}
+.graphs>div:nth-child(2){color:#ffc064}.graphs>div:nth-child(3){color:#bba8ff}.graphs>div:nth-child(4){color:#ff98af}
+.graphs>div>div{display:flex;justify-content:space-between;align-items:center;font-size:.81em;font-weight:bold}
+.graphs svg{max-height:5em;width:100%;display:block;margin-top:.27em}
+body:not(.read) .finale{--bg:#ffdc49;--ink:#2c1320;--accent:#861832}.finish>div{border-top:.12em solid;padding-top:.5em;font-weight:700;font-size:.88em}
+.finish .num{font-size:3.4em;margin-bottom:.15em}
+.due{background:#38152a;color:white}.due b{color:#ffde53}
+@media(max-aspect-ratio:1/1){
+ .poster{gap:.8em}.pair,.archive .pair,.arcade .pair,.press .pair,.matrix .pair,.receipt .pair,.record .pair,.progress .pair,.covergrid{grid-template-columns:1fr;gap:.92em}
+ .covergrid .stamp{grid-row:1;margin:.3em 1em .3em 0;width:6em;justify-self:start;font-size:.86em}.stamp div{font-size:1.2em}
+ body:not(.read) .cover .poster h1{font-size:2.9em}.files{max-width:13em}.archive .pair>div:first-child>.num,.lead .num,.score .num{font-size:3.3em}
+ .press .ranking>div{grid-template-columns:53% 1fr 1.5em}
+ .stat{padding:.46em 0}.stat .num{font-size:2.5em}.disc{width:8em}.discLabel .num{font-size:1.55em}
+ .ticketsGrid,.lights,.route,.checks,.finish{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:auto}
+ .finish>div{display:flex;align-items:center;gap:1em}.finish .num{font-size:2.6em;min-width:2.2em}
+ .pads,.phases,.medals{grid-template-columns:repeat(2,1fr)}.medals svg{width:2.9em}.medals strong{font-size:.82em}
+ .route>div{display:flex;gap:.7em}.route i{flex:none}.route>div:not(:last-child):before{height:100%;width:.3em}
+ .lights i{float:left;margin:0 .8em .4em 0}.certificate{grid-template-columns:1fr;justify-items:center}.pads a{gap:.6em;min-height:4.9em}
+ .transcript .num{font-size:2.5em;display:inline;margin-right:.3em}.graphs{gap:.4em}
+ .graphs>div{padding:.35em}.source{font-size:.72em}
+}
+@media(min-aspect-ratio: 2/1){.graphs svg{max-height:4.5em}.poster{gap:.66em}}
+}
+
 </style>
 <main><header><a href="./">← ToT KTR</a><a href="ToT-KTR.pptx?v=32" download>PowerPoint ↓</a><a href="prompt.html" target="_blank" rel="noopener">8 prompt ↗</a><select aria-label="Pilih slaid"><option value="1">1. Kertas kerja yang sekali lulus</option><option value="2">2. Pernah terima mesej begini?</option><option value="3">3. Cari enam kesilapan dalam petikan ini</option><option value="4">4. Enam kesilapan, enam semakan ringkas</option><option value="5">5. Banyak disemak, banyak juga dibetulkan</option><option value="6">6. Hanya 5 daripada 17 dokumen selesai dalam dua pusingan</option><option value="7">7. Hampir separuh teguran ialah soal ketelitian</option><option value="8">8. Empat daripada sepuluh teguran susulan ialah teguran lama</option><option value="9">9. Kita jujur, tetapi bukti kita belum lengkap</option><option value="10">10. Jumlah yang kemas belum tentu boleh dilaksanakan</option><option value="11">11. Yang tidak tertulis juga ditegur</option><option value="12">12. Tukar satu, semak semua</option><option value="13">13. Objektif yang baik memudahkan laporan nanti</option><option value="14">14. Belum sah? Tulis belum sah</option><option value="15">15. Bolehkah orang lain menjalankan program ini dengan membaca kertas anda?</option><option value="16">16. Empat kertas kerja KTR yang melakukannya dengan betul</option><option value="17">17. Lima langkah sebelum sampai ke meja Pengetua</option><option value="18">18. Teks pembetulan sudah siap. Salin dan tampal.</option><option value="19">19. Tiga keadaan yang tidak boleh terus ditampal</option><option value="20">20. Catat semasa menerima komen, bukan selepas</option><option value="21">21. Guna akaun @graduate.utm.my</option><option value="22">22. Skill “penyemak-kertas-kerja-ktr”</option><option value="23">23. Lapan prompt yang boleh terus digunakan</option><option value="24">24. Muat naik panduan, kemudian tanya</option><option value="25">25. ChatGPT dan Claude sebagai mata ketiga</option><option value="26">26. AI menyemak. Anda yang bertanggungjawab.</option><option value="27">27. Semak kertas kerja kelab anda sekarang</option><option value="28">28. Sepuluh semakan sebelum menghantar</option><option value="29">29. Lencana mana yang kelab anda belum ada?</option><option value="30">30. Bayangkan nama anda di sini</option><option value="31">31. Markah pertama bukan markah akhir</option><option value="32">32. Dua pusingan atau kurang</option></select></header><div id="stage"><article hidden><h1>Kertas kerja yang sekali lulus</h1><p>Training of Trainers KTR · Slot 1</p><p>Apa yang selalu ditegur, kenapa ia berulang, dan cara menyemaknya sendiri sebelum dihantar</p><p>Prof. Madya Dr. Mohd. Murtadha bin Mohamad</p><p>Pengetua, Kolej Tun Razak, Universiti Teknologi Malaysia</p><small>Sumber/nota: Sabtu, 2 Januari 2027 · 9.00 pagi · Dewan Tun Rahah, K01 · Untuk JKP, Rakan JKP dan wakil kelab KTR</small></article>
 <article hidden><h1>Pernah terima mesej begini?</h1><small>Senario</small><p>“Tarikh ditulis 14 November 2026 (Ahad). Tarikh itu sudah berlalu, dan ia hari <b>Sabtu</b>.”</p><p>“1,200.00 + 240.00 = <b>1,440.00</b>, tetapi Jumlah Pendapatan masih tertulis 1,320.00.”</p><p>“Ini pertandingan melukis, tetapi <b>tiada kertas lukisan</b> dalam bajet.”</p><p>“<b>Belum dibetulkan.</b> Perkara ini sudah ditegur dalam semakan lepas.”</p><small>Sumber/nota: Diadaptasi daripada komen semakan sebenar kertas kerja KTR, Disember 2026. Nama, tarikh dan angka telah diubah.</small></article>
@@ -70,7 +221,7 @@ button{padding:10px 8px}nav{flex-wrap:wrap}.split{display:block}.split>div+div{p
 <article hidden><h1>Bayangkan nama anda di sini</h1><small>Motivasi · Contoh sijil</small><p>Kolej Tun Razak, Universiti Teknologi Malaysia</p><p>Sijil Penghargaan Kualiti Kertas Kerja</p><p>Dengan ini diperakukan bahawa</p><p>[ruang nama kosong]</p><p>telah menyediakan kertas kerja <b>Program A</b> yang diluluskan dalam dua pusingan semakan, dan mencapai tahap</p><p>91 / 100, PLATINUM</p><p>Lencana: Telus, Konsisten, Templat Sempurna, Sekali Lulus</p><p>CONTOH · tanpa tandatangan</p><h2>Sijil ini berdasarkan pencapaian sebenar</h2><p>Program A memperoleh 91 markah dan empat lencana ini.</p><p><b>1.</b> Tiga belas teguran diterima</p><p><b>2.</b> Tiga belas dilaksanakan sekali gus</p><p><b>3.</b> Diluluskan pada pusingan kedua</p><small>Sumber/nota: Daripada 17 dokumen yang dimuktamadkan: 5 Platinum, 10 Emas dan 2 Perak.</small></article>
 <article hidden><h1>Markah pertama bukan markah akhir</h1><small>Motivasi · Contoh transkrip</small><p>Transkrip: Program B</p><p>CONTOH</p><p>Ketepatan fakta: 18 / 20</p><p>Bukti dan lampiran: 17 / 20</p><p>Templat dan bahasa: 19 / 20</p><p>Responsif: 17 / 20</p><p>Integriti: 19 / 20</p><p>90 / 100</p><p>PLATINUM</p><h2>Perkembangan markah mengikut pusingan</h2><p>Laporan Program B: 68 → 70 → 86 → 90</p><p>Laporan Program C: 67 → 80 → 91</p><p>Minit Mesyuarat D: 72 → 82 → 90</p><p>Laporan Program E: 60 → 68 → 86</p><small>Sumber/nota: Markah sebenar daripada transkrip KTR. Tahap: Gangsa 60, Perak 70, Emas 80, Platinum 90 ke atas.</small></article>
 <article hidden><h1>Dua pusingan atau kurang</h1><small>Sasaran KTR 2027 (cadangan)</small><h2>Lencana Sekali Lulus</h2><p>Diluluskan dalam dua pusingan atau kurang. Kini 5 daripada 11 kertas kerja.</p><h2>Lencana Bukti Lengkap</h2><p>Baru satu kertas kerja memperolehnya. Kelab mana yang seterusnya?</p><h2>Sifar teguran berulang</h2><p>Setiap teguran dijawab: selesai, separa, atau sebab ia tidak dapat dibuat.</p><p>Tugas selepas sesi, sebelum 16 Januari 2027</p><p>Setiap wakil kelab menghasilkan satu draf kertas kerja dalam templat KTR, disemak dengan sepuluh semakan dan sekurang-kurangnya satu alat AI.</p><small>Sumber/nota: Soal jawab · Terima kasih</small></article>
-</div><nav><button id="prev">← Kembali</button><button id="read">Mod bacaan</button><span aria-live="polite"></span><button id="full" title="Skrin penuh (F)">Skrin penuh</button><button id="next">Seterusnya →</button></nav><footer>Versi bacaan peserta · Nama program pada contoh sijil dan transkrip digantikan dengan label umum.</footer></main>
+</div><nav><button id="prev" aria-label="Kembali">←<span> Kembali</span></button><button id="read">Mod bacaan</button><span aria-live="polite"></span><button id="full" title="Skrin penuh (F)">Skrin penuh</button><button id="next" aria-label="Seterusnya"><span>Seterusnya </span>→</button></nav><footer>Versi bacaan peserta · Nama program pada contoh sijil dan transkrip digantikan dengan label umum.</footer></main>
 <script>
 const pages=[...document.querySelectorAll('article')],sel=document.querySelector('select'),prev=document.querySelector('#prev'),next=document.querySelector('#next')
 
@@ -84,6 +235,119 @@ for(const [number,cut] of [[3,7],[22,8],[31,9]]){
  const col=document.createElement('div');col.append(...group);wrap.append(col)
  }
 }
+// The original articles remain the full reading version. Charts use the counts on those slides.
+function buildPosters(pages) {
+ const s=i=>Array.from(pages[i-1].children,e=>e.innerHTML)
+ const repeat=(n,fn)=>Array.from({length:n},(_,k)=>fn(k)).join('')
+ const label=x=>'<div class="tag">'+x+'</div>'
+ const big=x=>'<strong class="num">'+x+'</strong>'
+ const dots=(n,k)=>'<div class="dots" aria-hidden="true">'+repeat(n,i=>'<i class="'+(i<k?'on':'')+'"></i>')+'</div>'
+ const wrap=(a,b)=>'<div class="pair"><div>'+a+'</div><div>'+b+'</div></div>'
+ const pct=(a,b)=>100*a/b+'%'
+ function poster(i,theme,kicker,title,body,source=''){
+  const el=pages[i-1],raw=document.createElement('div')
+  raw.className='original';raw.append(...el.childNodes);el.append(raw)
+  el.classList.add('designed',theme)
+  el.insertAdjacentHTML('beforeend','<div class="poster"><div class="folio"><span>'+kicker+'</span><span>KTR　/　'+String(i).padStart(2,'0')+'</span></div><h1>'+title+'</h1>'+body+(source?'<div class="source">'+source+'</div>':'')+'</div>')
+ }
+ const a=s(1)
+ poster(1,'cover','Training of Trainers　•　Slot 01','Kertas kerja<br>yang <em>sekali lulus</em>',
+ '<div class="covergrid"><div><p>'+a[2]+'.</p><div class="byline"><b>'+a[3]+'</b><br>'+a[4]+'</div></div><div class="stamp" aria-hidden="true"><div>SEMAK<br>DAH?</div></div></div>',
+ 'Sabtu, 2 Januari 2027　 /　 9.00 pagi　 /　 Dewan Tun Rahah, K01　 /　 JKP, Rakan JKP dan wakil kelab KTR')
+ let msgs=s(2)
+ poster(2,'chat','Senario　/　Maklum balas','Pernah terima mesej begini?',
+ '<div class="messages">'+msgs.slice(2,6).map((v,i)=>'<div><span>0'+(i+1)+'</span><span>'+v+'</span></div>').join('')+'</div>',
+ 'Adaptasi komen semakan KTR, Disember 2026. Nama, tarikh dan angka telah diubah.')
+ const records=[['Kertas kerja',23],['Laporan program',12],['Minit mesyuarat',2]]
+ poster(5,'archive','Rekod Pengetua　/　Nov–Dis 2026','Apa yang masuk ke meja Pengetua?',
+ wrap(big('37')+'<b>dokumen disemak</b><div class="files" aria-hidden="true">'+records.map(([v,n],i)=>repeat(n,()=>'<i class="file f'+i+'"></i>')).join('')+'</div><div class="key">'+records.map(([v,n],i)=>'<span><i class="f'+i+'"></i>'+n+' '+v.toLowerCase()+'</span>').join('')+'</div>',
+ '<div class="stat">'+big('85+')+'<div><b>pusingan semakan</b><p>Setiap pusingan melibatkan satu bacaan penuh dan satu penghantaran semula.</p></div></div><div class="stat">'+big('15')+'<div><b>pembetulan secara purata</b><p>Antara 9 hingga 19 pada semakan pertama bagi 14 kertas kerja.</p></div></div>'),
+ 'Setiap ikon mewakili satu dokumen. Rekod semakan melalui WhatsApp mungkin tidak termasuk.')
+ const runs=[5,8,2,1,1]
+ poster(6,'arcade','Pusingan semakan　/　17 dokumen','Berapa pusingan hingga selesai?',
+ wrap('<div class="lanes">'+runs.map((v,i)=>'<div><span>'+(i+2)+' pusingan</span>'+dots(8,v)+'<b>'+v+'</b></div>').join('')+'</div>'+label('1 petak terang = 1 dokumen'),
+ '<div class="score">'+big('5<sub>/17</sub>')+'<b>selesai dalam dua pusingan</b><p>5 daripada 11 kertas kerja<br>0 daripada 5 laporan program</p></div>'),
+ 'Tiada yang lulus pada penghantaran pertama. Sampel terdiri daripada 11 kertas kerja, 5 laporan dan 1 minit mesyuarat yang dimuktamadkan.')
+ const cats=[['Nama, jawatan, matrik, tarikh',65,1],['Kewangan dan kuantiti',50],['Bahasa, istilah, format',47,1],['Percanggahan antara bahagian',31,1],['Objektif, impak, dakwaan',29],['Atur cara, masa, tempat',29],['Kandungan yang tiada',23],['Bukti, lampiran, pengesahan',21]]
+ poster(7,'press','Analisis　/　295 teguran','Hampir separuh teguran berkaitan ketelitian',
+ wrap('<div class="lead">'+big('48%')+'<b>143 daripada 295 teguran</b><p>Semak nama dan butiran, kemaskan bahasa, kemudian cari fakta yang bercanggah.</p></div>',
+ '<div class="ranking">'+cats.map(([name,n,hot])=>'<div class="'+(hot?'hot':'')+'"><span>'+name+'</span><div><i style="width:'+pct(n,65)+'"></i></div><b>'+n+'</b></div>').join('')+'</div>'),
+ 'Tiga bar merah berjumlah 65 + 47 + 31 = 143. Berdasarkan 24 senarai bagi 15 kertas kerja. Setiap teguran dikelaskan sekali.')
+ const repeats=s(8)
+ poster(8,'record','Pusingan kedua dan seterusnya　/　12 dokumen','Teguran lama berulang lagi',
+ wrap('<div class="disc"><div class="groove"><div class="discLabel">'+big('40%')+'<b>64 / 159</b></div></div></div><div class="caption">64 daripada 159 teguran susulan pernah diberi sebelum ini.</div>',
+ '<div class="tracks">'+[4,6,8].map((j,i)=>'<div><i>0'+(i+1)+'</i><div><b>'+['Tarikh lama masih tertinggal','Kuantiti berubah, jumlah kekal','Bukti belum disertakan'][i]+'</b><p>'+repeats[j+1]+'</p></div></div>').join('')+'</div>'),
+ '16 senarai susulan. Ada senarai tanpa teguran berulang. Kadar tertinggi ialah 11 daripada 14 item.')
+ const criteria=[['Integriti dan ketelusan',9],['Ketepatan dan konsistensi fakta',5],['Respons terhadap maklum balas',4],['Templat dan bahasa',1],['Bukti dan lampiran',1]]
+ poster(9,'matrix','Penilaian akhir　/　11 kertas kerja','Siapa mencapai sekurang-kurangnya 18/20?',
+ wrap('<div class="criteria">'+criteria.map(([v,n])=>'<div><span>'+v+'</span>'+dots(11,n)+'<b>'+n+'</b></div>').join('')+'</div>'+label('1 bulatan berwarna = 1 kertas kerja'),
+ '<div class="low">'+label('Bukti dan lampiran')+big('15.9<sub>/20</sub>')+'<b>Purata terendah antara lima kriteria.</b><p>Semak kebenaran lokasi, sebut harga, persetujuan penceramah atau juri dan status tempahan dewan.</p></div>'),
+ 'Satu kertas kerja boleh mencapai 18/20 atau lebih dalam beberapa kriteria.')
+ poster(10,'receipt','Audit bajet　/　Lima contoh sebenar','Jumlah betul, boleh laksana?',
+ wrap('<div class="slip">'+label('Forum　•　6 item perbelanjaan')+'<div>Jumlah dalam draf <del>RM914.00</del></div><div>Jumlah sebenar <b>RM944.00</b></div><div class="delta">Beza '+big('RM30')+'</div><p>Kira semula dan selaraskan sumber kewangan.</p><div class="barcode"></div></div>',
+ '<div class="ledger">'+[['Kayak','RM555 ÷ 40 = RM13.875 seorang. Tetapkan yuran yang boleh dikutip, misalnya RM12.'],['Bonding day','53 pek untuk 40 peserta? Nyatakan pecahan 40 peserta, 12 AJK dan 1 penasihat.'],['Bengkel gitar','40 gitar diperlukan. Siapa pemiliknya dan berapakah kos sewa?'],['Kejohanan','Bajet bergantung pada 12 pasukan. Tetapkan jumlah minimum dan tarikh keputusan.']].map(([x,y])=>'<div><b>'+x+'</b><span>'+y+'</span></div>').join('')+'</div>'),
+ 'Rekod semakan KTR, November–Disember 2026. Nama program dirahsiakan.')
+ poster(13,'workshop','Objektif　/　Sebelum dan selepas','Bagaimana kita tahu objektif tercapai?',
+ wrap(label('Sebelum')+'<blockquote>“Menggalakkan penghasilan artikel.”</blockquote><p>Berapa banyak? Bila perlu siap?</p>',
+ label('Selepas')+'<div class="equation">'+big('7')+' draf dalam '+big('14')+' hari</div><p>Hasilkan sekurang-kurangnya tujuh draf artikel dalam 14 hari selepas bengkel.</p>')+'<b>Formula: kata kerja + hasil + bilangan + tempoh atau cara mengukur</b>',
+ 'Untuk objektif tentang pengetahuan peserta, bandingkan jawapan soal selidik sebelum dan selepas program.')
+ const good=s(16)
+ poster(16,'tickets','Contoh amalan baik　/　04 program','Apa yang boleh kita tiru?',
+ '<div class="ticketsGrid">'+[2,5,8,11].map((j,i)=>'<div><strong>'+['13/13','RM0','7 draf','Bersyarat'][i]+'</strong><div><b>'+good[j]+'</b><p>'+good[j+2]+'</p></div></div>').join('')+'</div>',
+ 'Keempat-empat draf memerlukan pembetulan. Yang membezakan ialah cara penganjur menjawab teguran.')
+ let route=s(17)
+ poster(17,'metro','Aliran kerja yang dicadangkan','Lima langkah sebelum ke meja Pengetua',
+ '<div class="route">'+repeat(5,i=>'<div><i>'+(i+1)+'</i><div><b>'+route[2+2*i].slice(3)+'</b><p>'+route[3+2*i]+'</p></div></div>')+'</div><div class="return"><b>Jika dipulangkan</b><span>'+route[13]+'</span></div>',
+ 'Cadangan berdasarkan corak teguran KTR. Ikut prosedur kelulusan rasmi kolej.')
+ let rules=s(19)
+ poster(19,'signals','Pembetulan　/　Tiga pengecualian','Bila perlu berhenti sebelum menampal?',
+ '<div class="lights">'+['Ada [kurungan]',"Ada perkataan 'Sahkan'",'Ada pertikaian: fakta berbeza, atau anda tidak bersetuju'].map((v,i)=>'<div><i>0'+(i+1)+'</i><b>'+v+'</b><p>'+rules[i+2].replace(/^.*?<\/b>\s*/,'').replace(/^./,c=>c.toUpperCase())+'</p></div>').join('')+'</div>',
+ 'Petikan maklum balas Program A, 13 Disember 2026.')
+ const prompts=['Semak draf penuh','Semak bajet','Baiki objektif','Uji atur cara dan risiko','Kemaskan bahasa','Semak selepas pembetulan','Susun komen Penasihat','Latihan soal jawab']
+ poster(23,'keys','Gemini　/　ChatGPT　/　Claude','Pilih satu daripada lapan prompt',
+ '<div class="pads">'+prompts.map((v,i)=>'<a target="_blank" rel="noopener" href="prompt.html#p'+(i+1)+'"><span>0'+(i+1)+' ↗</span>'+v+'</a>').join('')+'</div>',
+ 'Tekan pilihan untuk membuka teks yang boleh disalin. Padam nombor matrik, telefon dan tandatangan sebelum memuat naik dokumen.')
+ const sprint=s(27)
+ poster(27,'sprint','Praktikal　/　Kumpulan 3–4 orang','10 minit untuk membaiki draf',
+ '<div class="timeline">'+[3,3,2,2].map((v,i)=>'<div style="flex:'+v+'"><b>'+v+' min</b></div>').join('')+'</div><div class="phases">'+[2,5,8,11].map(j=>'<div>'+label(sprint[j])+'<b>'+sprint[j+1]+'</b><p>'+sprint[j+2]+'</p></div>').join('')+'</div>',
+ 'Tiada draf? Gunakan Bengkel Poster Kolej pada slaid 3. Minta seorang wakil berkongsi satu dapatan yang mengejutkan.')
+ let check=s(28)
+ poster(28,'memo','Semakan akhir　/　Tandakan setiap perkara','Sepuluh semakan sebelum menghantar',
+ '<div class="checks">'+check.slice(2,12).map((v,i)=>'<label><input type="checkbox"><span>'+v+'</span></label>').join('')+'</div>',
+ 'Nama rasmi untuk disalin · '+check[13])
+ const badges=[['Telus',14,'Integriti ≥ 18','M5 16Q16 2 27 16Q16 30 5 16ZM20 16A4 4 0 1 1 12 16A4 4 0 1 1 20 16'],['Konsisten',10,'Ketepatan fakta ≥ 18','M5 12L10 17L16 9M15 17L20 22L28 11'],['Gigih',12,'Selesai ≥ 3 pusingan','M6 24L15 7L20 17L23 13L29 24ZM12 13L16 16L18 13'],['Sekali Lulus',5,'Lulus dalam ≤ 2 pusingan','M18 3L6 18H14L12 29L26 12H17Z'],['Templat Sempurna',4,'Templat dan bahasa ≥ 18','M7 5H25V27H7ZM7 12H25M14 12V27'],['Bukti Lengkap',3,'Bukti dan lampiran ≥ 18','M8 8H24V27H8ZM12 5H20V10H12ZM12 18L15 21L21 14']]
+ function medal(path,i){
+ const points=repeat(24,j=>{const r=j%2?19:22;return (24+r*Math.cos(j*Math.PI/12))+','+(24+r*Math.sin(j*Math.PI/12))+' '})
+ return '<svg viewBox="0 0 48 58" aria-hidden="true"><path fill="currentColor" d="M12 32L7 56L17 51L23 57L27 32M24 32L27 57L33 51L42 56L35 32"/><polygon points="'+points+'" fill="currentColor" stroke="#1d163b" stroke-width="1.4"/><circle cx="24" cy="24" r="16" fill="#20183a"/><path transform="translate(8 8)" d="'+path+'" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/></svg>'
+ }
+ poster(29,'badges','Koleksi lencana　/　17 dokumen','Lencana mana yang belum kelab anda raih?',
+ '<div class="medals">'+badges.map(([v,n,k,path],i)=>'<div>'+medal(path,i)+'<div><b>'+v+'</b><p>'+k+'</p></div><strong>'+n+'</strong></div>').join('')+'</div>',
+ 'Angka dalam bulatan menunjukkan bilangan dokumen yang memperoleh setiap lencana. Satu dokumen boleh mendapat beberapa lencana.')
+ poster(30,'honours','Contoh sijil　/　Tanpa tandatangan','Sijil Penghargaan Kualiti Kertas Kerja',
+ '<div class="certificate"><div>'+label('Kolej Tun Razak · Universiti Teknologi Malaysia')+'<div class="blank"></div><p>Program A diluluskan pada pusingan kedua selepas kesemua <b>13 teguran</b> dibetulkan sekali gus.</p><b>Telus　·　Konsisten　·　Templat Sempurna　·　Sekali Lulus</b></div><div class="seal">'+big('91')+'<span>/ 100</span><b>PLATINUM</b></div></div>',
+ 'Daripada 17 dokumen yang dimuktamadkan, 5 mencapai Platinum, 10 Emas dan 2 Perak.')
+ const scores=[[68,70,86,90],[67,80,91],[72,82,90],[60,68,86]]
+ function chart(arr){
+  const points=arr.map((v,i)=>[22+100*i,89-(v-60)*1.85])
+  return '<svg viewBox="0 -6 350 118" role="img" aria-label="'+arr.join(' kemudian ')+'">'+[60,70,80,90].map(v=>'<path stroke="currentColor" opacity=".16" d="M12 '+(89-(v-60)*1.85)+'h326"/>').join('')+'<polyline points="'+points.join(' ')+'" stroke="currentColor" stroke-width="4" fill="none"/>'+points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="currentColor"/><text x="'+x+'" y="'+(y-11)+'" fill="currentColor" font-family="Arial" font-weight="bold" font-size="22" text-anchor="middle">'+arr[i]+'</text>').join('')+'</svg>'
+ }
+ poster(31,'progress','Transkrip KTR　/　Markah mengikut pusingan','Markah pertama bukan markah akhir',
+ wrap('<div class="transcript">'+label('Laporan Program B')+big('90<sub>/100</sub>')+'<b>Platinum</b>'+['Ketepatan fakta','Bukti dan lampiran','Templat dan bahasa','Responsif','Integriti'].map((v,i)=>'<div><span>'+v+'</span><b>'+[18,17,19,17,19][i]+' / 20</b></div>').join('')+'</div>',
+ '<div class="graphs">'+scores.map((arr,i)=>'<div><div>'+['Laporan B','Laporan C','Minit D','Laporan E'][i]+'<b>+'+(arr.at(-1)-arr[0])+'</b></div>'+chart(arr)+'</div>').join('')+'</div>'),
+ 'Setiap titik ialah satu pusingan. Semua graf menggunakan skala yang sama. Gangsa 60 · Perak 70 · Emas 80 · Platinum 90 ke atas.')
+ poster(32,'finale','Cadangan sasaran KTR　/　2027','Boleh siap dalam dua pusingan?',
+ '<div class="finish">'+[['5/11','kertas kerja selesai dalam dua pusingan'],['1/11','kertas kerja meraih lencana Bukti Lengkap'],['0','teguran berulang']].map(([n,v])=>'<div><div>'+label(n==='0'?'Sasaran':'Kini')+big(n)+'</div>'+v+'</div>').join('')+'</div><div class="due"><b>Sebelum 16 Januari 2027</b><span>Setiap wakil kelab sediakan satu draf dalam templat KTR. Gunakan sepuluh semakan dan sekurang-kurangnya satu alat AI.</span></div>',
+ 'Jawab setiap teguran. Nyatakan tindakan yang selesai, separa selesai atau belum dapat dibuat berserta sebabnya.')
+}
+buildPosters(pages)
+for(const table of stage.querySelectorAll('table')){
+ for(const header of table.querySelectorAll('th')){
+  if(['No.','Status','RM'].includes(header.textContent.trim())){
+   for(const row of table.rows)row.cells[header.cellIndex]?.classList.add('nowrap-col')
+  }
+ }
+}
+
 function fit(){
  if(document.body.classList.contains('read'))return
  const page=pages[n-1],css=getComputedStyle(stage)
@@ -91,7 +355,7 @@ function fit(){
  let lo=1,hi=Math.min(46,Math.max(19,stage.clientWidth/31))
  for(let i=0;i<11;i++){
  const mid=(lo+hi)/2;page.style.fontSize=mid+'px'
- if(page.getBoundingClientRect().height<=h&&page.scrollWidth<=page.clientWidth+1)lo=mid
+ if(page.getBoundingClientRect().height<=h&&(page.querySelector(".poster")||page).scrollWidth<=page.clientWidth+1)lo=mid
  else hi=mid
  }
  page.style.fontSize=lo+'px'
@@ -100,7 +364,7 @@ function show(){
  n=Math.min(pages.length,Math.max(1,parseInt(location.hash.slice(1))||1))
  pages.forEach((page,i)=>page.hidden=i!==n-1)
  sel.value=n;prev.disabled=n===1;next.disabled=n===pages.length
- document.querySelector('nav span').textContent=n+' / '+pages.length
+ document.querySelector('nav>span').textContent=n+' / '+pages.length
  fit();scrollTo(0,0)
 }
 sel.onchange=()=>{location.hash=sel.value;sel.blur()}
@@ -125,8 +389,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscree
 document.querySelectorAll('details').forEach(d=>d.ontoggle=fit)
 onhashchange=show
 onkeydown=e=>{if(e.target===sel||e.altKey||e.ctrlKey||e.metaKey)return
- if(e.key==='ArrowRight')next.click()
- if(e.key==='ArrowLeft')prev.click()
+ if(e.key==='PageDown'||e.key==='PageUp')e.preventDefault()
+ if(e.key==='ArrowRight'||e.key==='PageDown')next.click()
+ if(e.key==='ArrowLeft'||e.key==='PageUp')prev.click()
  if(e.key.toLowerCase()==='f'&&!full.hidden)full.click()}
 show()
 new ResizeObserver(fit).observe(stage)
